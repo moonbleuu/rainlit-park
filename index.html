@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#102a32" />
+    <meta name="description" content="一座藏在雨夜里的温柔游乐园。披上星光，听雨、漫游，坐上缓缓转动的摩天轮。" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>雨夜游乐园 · Rainlit Park</title>
+  </head>
+  <body>
+    <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 3a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm5 4 6 6m0-6-6 6"/></symbol>
+      <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5Zm6-2v16m6-14v16"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M8 4v6m8 4v6"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-rain" viewBox="0 0 24 24"><path d="M6 14a4 4 0 1 1 1-7 6 6 0 0 1 11 1 3 3 0 0 1 0 6M8 17l-1 3m6-3-1 3m6-3-1 3"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3V7Z"/><circle cx="12" cy="13" r="4"/></symbol>
+      <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2m0 3v.1"/></symbol>
+    </defs></svg>
+    <main id="app" data-mode="intro">
+      <canvas id="world" aria-label="可互动的雨夜游乐园三维场景" tabindex="0"></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+      <header class="topbar ui">
+        <a class="brand" href="#" id="home" aria-label="返回游乐园首页">
+          <svg class="brand-mark" viewBox="0 0 42 46" aria-hidden="true"><path d="M7 34V21a14 14 0 0 1 28 0v13M12 34V21a9 9 0 0 1 18 0v13M4 38h34M17 34V23m8 11V23M21 3V0"/><path d="m21 11 1.2 3.7 3.8 1.2-3.8 1.3L21 21l-1.2-3.8L16 16l3.8-1.3Z"/></svg>
+          <span>雨夜游乐园<small>RAINLIT PARK</small></span>
+        </a>
+        <nav class="tools" aria-label="园区工具">
+          <span class="weather"><svg><use href="#i-rain"/></svg>夜色正好 <i></i> 微雨</span>
+          <span class="tool-divider"></span>
+          <button id="sound-button" class="icon-button" aria-label="开启雨声" aria-pressed="false" title="开启雨声"><svg><use href="#i-mute"/></svg></button>
+          <button id="map-button" class="icon-button" aria-label="打开园区地图" title="园区地图 · M"><svg><use href="#i-map"/></svg></button>
+          <button id="settings-button" class="icon-button" aria-label="打开设置" title="氛围设置"><svg><use href="#i-settings"/></svg></button>
+        </nav>
+      </header>
+      <section class="intro ui" aria-labelledby="park-title">
+        <div class="eyebrow"><span></span> A LITTLE LIGHT IN THE RAIN</div>
+        <h1 id="park-title">雨夜<span>游乐园<i>Rainlit Park</i></span></h1>
+        <p class="intro-poem">世界睡着了，<br>这里的灯，还为你亮着。</p>
+        <div class="entry-row"><button id="enter-button" class="primary-button" disabled><span id="entry-label">正在点亮游乐园</span><svg><use href="#i-arrow"/></svg></button><span class="entry-note">不必赶路，随光而行</span></div>
+        <div class="load-track" id="load-track"><span></span></div>
+      </section>
+      <aside class="night-note intro-only ui"><span class="note-index">01 — THE QUIET HOURS</span><span class="note-line"></span><h2>把心事留在雨里</h2><p>乘一圈摩天轮，靠近云端的光。<br>这里没有终点，只有刚刚好的夜晚。</p><span class="open-label"><i></i> 今夜，为你营业</span></aside>
+      <footer class="intro-footer intro-only ui"><span>一处可以慢下来的地方</span><span class="footer-center">自由漫游 <b>·</b> 雨声陪伴 <b>·</b> 星光奇遇</span><span>原创交互世界 <span class="tiny-star">✧</span></span></footer>
+      <section id="explore-hud" class="explore-only ui" aria-label="漫游状态">
+        <div class="location-label"><span class="eyebrow">YOU ARE HERE</span><h2 id="location-name">初雨广场</h2><p id="location-poem">每一场相遇，都从一束微光开始。</p></div>
+        <button class="quest" id="quest-button" title="查看星灯所在位置"><svg><use href="#i-spark"/></svg><span>拾起散落的星光<small id="quest-caption">让这个雨夜，再亮一点</small></span><b id="light-count">0 <em>/ 5</em></b></button>
+        <div class="control-hint"><span><kbd>W A S D</kbd> 移动</span><span>拖动视角</span><span><kbd>空格</kbd> 轻跃</span><button id="help-button" aria-label="查看操作指南"><svg><use href="#i-help"/></svg></button></div>
+        <div class="bottom-tools"><button id="photo-button" class="icon-button" aria-label="保存风景照片" title="保存风景照片"><svg><use href="#i-camera"/></svg></button><button id="hide-button" title="按 P 隐藏界面">纯净视野 <kbd>P</kbd></button><div class="compass" aria-label="朝向"><span>N</span><i id="compass-needle"></i></div></div>
+      </section>
+      <button id="interact-button" class="interact ui" hidden><kbd>E</kbd><span id="interact-label">拾起星光</span><svg><use href="#i-spark"/></svg></button>
+      <div class="touch-controls explore-only ui"><div class="touch-pad" aria-label="移动方向"><button data-move="forward" aria-label="向前移动">↑</button><button data-move="left" aria-label="向左移动">←</button><button data-move="backward" aria-label="向后移动">↓</button><button data-move="right" aria-label="向右移动">→</button></div><button id="touch-jump" aria-label="轻跃">轻跃</button></div>
+      <button id="restore-ui" hidden>返回界面 <kbd>P</kbd></button>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <div id="transition" aria-hidden="true"></div>
+      <div id="fatal-error" hidden role="alert"><h2>这一束光，暂时没有亮起</h2><p id="error-message"></p><button onclick="location.reload()">重新进入</button></div>
+    </main>
+    <dialog id="map-dialog" class="panel map-panel">
+      <div class="panel-heading"><div><span class="eyebrow">A MAP FOR WANDERING</span><h2>循光而行</h2></div><button class="icon-button close-dialog" aria-label="关闭地图"><svg><use href="#i-close"/></svg></button></div>
+      <p class="panel-subtitle">没有必须抵达的地方。选一处心动，便动身。</p>
+      <div class="park-map" aria-label="园区示意图">
+        <svg viewBox="0 0 540 310" role="img" aria-label="左侧摩天轮、右侧旋转木马、中央星灯花园、下方入口"><defs><radialGradient id="map-glow"><stop stop-color="#537773" stop-opacity=".5"/><stop offset="1" stop-color="#153138" stop-opacity="0"/></radialGradient></defs><ellipse cx="270" cy="150" rx="240" ry="140" fill="url(#map-glow)"/><path d="M266 290Q290 225 260 190T260 65M260 190 137 127M264 179l124-13M260 229l-80 13" class="map-path"/><path d="M44 232Q30 105 114 56T337 25Q513 37 505 180T315 298" class="map-boundary"/><circle cx="127" cy="102" r="33" class="map-drawing"/><circle cx="127" cy="102" r="25" class="map-drawing"/><path d="m127 102-22 60m22-60 24 60m-58 0h65m-31-93v66m-33-33h66m-57-23 47 47m-47 0 47-47M358 148l35-27 35 27Zm7 0v36h56v-36m-59 40h62m-44-40v35m25-35v35" class="map-drawing"/><circle cx="269" cy="79" r="20" class="map-drawing"/><path d="m269 62 4 13 13 4-13 4-4 13-4-13-13-4 13-4Z" class="map-drawing"/><path d="M168 238h38m-35-8h31v14h-31zm2 14v9m27-9v9M258 278v-19a14 14 0 0 1 28 0v19" class="map-drawing"/><circle id="map-player" cx="273" cy="277" r="5" fill="#f5dfaa"/><text x="102" y="194">听雨摩天轮</text><text x="358" y="211">云朵旋转木马</text><text x="236" y="39">星灯花园</text><text x="141" y="280">静谧长椅</text><text x="310" y="276">初雨广场</text></svg>
+        <span class="map-north">N ↑</span>
+      </div>
+      <div class="destination-list"><button data-destination="entrance"><span>01</span>初雨广场<svg><use href="#i-arrow"/></svg></button><button data-destination="wheel"><span>02</span>听雨摩天轮<svg><use href="#i-arrow"/></svg></button><button data-destination="carousel"><span>03</span>云朵旋转木马<svg><use href="#i-arrow"/></svg></button><button data-destination="garden"><span>04</span>星灯花园<svg><use href="#i-arrow"/></svg></button><button data-destination="bench"><span>05</span>静谧长椅<svg><use href="#i-arrow"/></svg></button></div>
+      <p class="panel-footnote">选择地点，即可循着星光抵达 · 按 M 打开地图</p>
+    </dialog>
+    <dialog id="settings-dialog" class="panel settings-panel"><div class="panel-heading"><div><span class="eyebrow">MAKE THE NIGHT YOURS</span><h2>调一调，今夜的温柔</h2></div><button class="icon-button close-dialog" aria-label="关闭设置"><svg><use href="#i-close"/></svg></button></div><label class="setting-row" for="rain-level"><span>雨的密度<small>从细雨，走进一场绵绵夜雨</small></span><output id="rain-value">65%</output></label><input id="rain-level" type="range" min="0" max="100" value="65" aria-label="雨的密度"/><label class="setting-row" for="sound-setting"><span>雨声与风铃<small>戴上耳机，听见这个世界</small></span><input type="checkbox" id="sound-setting" role="switch"/></label><label class="setting-row" for="quality-setting"><span>画面细腻程度<small>轻盈模式适合性能较低的设备</small></span><select id="quality-setting"><option value="high">柔光 · 精致</option><option value="low">轻盈 · 流畅</option></select></label><label class="setting-row" for="motion-setting"><span>减少环境动态<small>减缓设施旋转、镜头与灯光浮动</small></span><input id="motion-setting" type="checkbox" role="switch"/></label><button id="reset-position" class="secondary-button">回到初雨广场</button><p class="panel-footnote">偏好与已收集的星光仅保存在这台设备</p></dialog>
+    <dialog id="help-dialog" class="panel help-panel"><div class="panel-heading"><div><span class="eyebrow">TAKE YOUR TIME</span><h2>慢慢走，也没有关系</h2></div><button class="icon-button close-dialog" aria-label="关闭操作指南"><svg><use href="#i-close"/></svg></button></div><dl class="key-guide"><div><dt>W A S D / 方向键</dt><dd>在园区里漫步</dd></div><div><dt>鼠标按住拖动</dt><dd>环顾四周</dd></div><div><dt>空格</dt><dd>轻轻一跃，按住缓缓落下</dd></div><div><dt>E</dt><dd>拾起星光、乘坐设施、离开座位</dd></div><div><dt>M / P</dt><dd>园区地图 / 纯净视野</dd></div><div><dt>Esc</dt><dd>关闭窗口、退出纯净视野</dd></div></dl><p class="panel-footnote">移动设备：左下方控制方向，拖动画面环顾四周。</p><button class="secondary-button close-dialog">知道了，去听雨</button></dialog>
+    <noscript><div class="noscript">请开启 JavaScript，让雨夜游乐园亮起灯光。</div></noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
